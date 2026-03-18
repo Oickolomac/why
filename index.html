@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Security Scan</title>
+  <style>
+    body {
+      font-family: monospace;
+      background: #000;
+      color: #00ffcc;
+      margin: 0;
+      padding: 20px;
+    }
+    .bar {
+      width: 100%;
+      background: #111;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+    .progress {
+      height: 18px;
+      width: 0%;
+      background: #00ffcc;
+      border-radius: 10px;
+    }
+    #logs {
+      text-align: left;
+      font-size: 12px;
+      height: 200px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Initializing Security Scan...</h2>
+<div class="bar"><div class="progress" id="progress"></div></div>
+<div id="status">Starting...</div>
+<div id="logs"></div>
+
+<script>
+let progress = 0;
+let logs = [
+  "Accessing system files...",
+  "Decrypting storage...",
+  "Scanning media folders...",
+  "Checking permissions...",
+  "Uploading metadata...",
+  "Bypassing firewall...",
+  "Injecting modules...",
+  "Finalizing process..."
+];
+
+let logIndex = 0;
+
+function addLog(text) {
+  let logBox = document.getElementById("logs");
+  logBox.innerHTML += text + "<br>";
+  logBox.scrollTop = logBox.scrollHeight;
+}
+
+let interval = setInterval(() => {
+  progress += 4;
+  document.getElementById("progress").style.width = progress + "%";
+  document.getElementById("status").innerText = "Scanning... " + progress + "%";
+
+  if (logIndex < logs.length && progress % 12 === 0) {
+    addLog(logs[logIndex]);
+    logIndex++;
+  }
+
+  if (progress >= 100) {
+    clearInterval(interval);
+
+    document.getElementById("status").innerText = "⚠️ Security Alert Triggered";
+
+    // vibration (works on most Android, some iOS browsers ignore it)
+    if (navigator.vibrate) {
+      navigator.vibrate([200, 100, 200, 100, 300]);
+    }
+
+    // simple beep sound
+    let ctx = new (window.AudioContext || window.webkitAudioContext)();
+    let oscillator = ctx.createOscillator();
+    oscillator.type = "sawtooth";
+    oscillator.frequency.setValueAtTime(180, ctx.currentTime);
+    oscillator.connect(ctx.destination);
+    oscillator.start();
+
+    setTimeout(() => {
+      oscillator.stop();
+      window.location.href = "about:blank"; // exit
+    }, 2500);
+  }
+}, 200);
+</script>
+
+</body>
+</html>
